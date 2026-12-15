@@ -1,0 +1,13 @@
+{
+  "name": "Nexora Retail Malaysia",
+  "dataColors": [
+    "#142B49",
+    "#D6A50B",
+    "#15803D",
+    "#DC2626",
+    "#64748B"
+  ],
+  "background": "#F1F5F9",
+  "foreground": "#142B49",
+  "tableAccent": "#D6A50B"
+}

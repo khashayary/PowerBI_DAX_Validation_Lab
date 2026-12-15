@@ -1,0 +1,4 @@
+// Create each as a separate calculated table. Hide Placeholder. No relationships.
+DAX Measures = ROW("Placeholder", BLANK())
+
+Achievement Status = DATATABLE("Status", STRING, {{"Achieved"}, {"Below Target"}})

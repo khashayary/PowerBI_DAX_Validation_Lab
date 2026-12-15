@@ -1,0 +1,3 @@
+EVALUATE
+SUMMARIZECOLUMNS(ROLLUPADDISSUBTOTAL(DimRegion[RegionName], "IsGrandTotal"), "Revenue", [Revenue Correct], "Wrong", [Target Achieved Wrong], "Correct", [Target Achieved Correct], "Iterator", [Target Achieved Iterator])
+ORDER BY [IsGrandTotal], [Revenue] DESC

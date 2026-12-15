@@ -1,0 +1,12 @@
+// Create each measure separately in Power BI Desktop, in listed order.
+Total Transactions = DISTINCTCOUNT(FactSales[TransactionID])
+
+Revenue Wrong = SUM(FactSales[Quantity]) * SUM(FactSales[UnitPrice])
+
+Revenue Correct = SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice] * (1 - FactSales[DiscountPct]))
+
+Revenue Overstatement = [Revenue Wrong] - [Revenue Correct]
+
+Revenue Error Pct = DIVIDE([Revenue Overstatement], [Revenue Correct])
+
+Revenue Gross = SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice])

@@ -1,0 +1,2 @@
+EVALUATE
+ROW("Transactions", [Total Transactions], "Unique Customers", [Customers Correct], "Regional Memberships", [Sum of Regional Customers], "Excess Memberships", [Customer Regional Overlap])

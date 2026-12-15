@@ -1,0 +1,10 @@
+// Create each measure separately in Power BI Desktop, in listed order.
+Total Cost = SUMX(FactSales, FactSales[Quantity] * FactSales[UnitCost])
+
+Total Profit = [Revenue Correct] - [Total Cost]
+
+Profit Margin Wrong = AVERAGEX(FactSales, VAR TransactionRevenue = FactSales[Quantity] * FactSales[UnitPrice] * (1 - FactSales[DiscountPct]) VAR TransactionCost = FactSales[Quantity] * FactSales[UnitCost] RETURN DIVIDE(TransactionRevenue - TransactionCost, TransactionRevenue))
+
+Profit Margin Correct = DIVIDE([Total Profit], [Revenue Correct])
+
+Margin Difference PP = ([Profit Margin Correct] - [Profit Margin Wrong]) * 100

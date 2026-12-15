@@ -1,0 +1,25 @@
+// Run each EVALUATE block separately, or use the individual files in Queries/.
+
+EVALUATE
+UNION(
+ ROW("Case", "01 Revenue", "Incorrect", FORMAT([Revenue Wrong], "#,##0.00"), "Correct", FORMAT([Revenue Correct], "#,##0.00")),
+ ROW("Case", "02 Profit Margin", "Incorrect", FORMAT([Profit Margin Wrong], "0.00%"), "Correct", FORMAT([Profit Margin Correct], "0.00%")),
+ ROW("Case", "03 Customers", "Incorrect", FORMAT([Customers Wrong], "0"), "Correct", FORMAT([Customers Correct], "0")),
+ ROW("Case", "04 Central Contribution", "Incorrect", FORMAT([Central Contribution Wrong], "0.00%"), "Correct", FORMAT([Central Contribution Correct], "0.00%")),
+ ROW("Case", "05 Regions Achieved", "Incorrect", FORMAT([Target Achieved Wrong], "0"), "Correct", FORMAT([Target Achieved Correct], "0"))
+)
+ORDER BY [Case]
+
+EVALUATE
+SUMMARIZECOLUMNS(DimRegion[RegionName], "Revenue", [Revenue Correct], "Contribution", [Contribution Correct], "Customers", [Customers Correct], "Achieved", [Target Achieved Correct])
+ORDER BY [Revenue] DESC
+
+EVALUATE
+SUMMARIZECOLUMNS(ROLLUPADDISSUBTOTAL(DimRegion[RegionName], "IsGrandTotal"), "Revenue", [Revenue Correct], "Wrong", [Target Achieved Wrong], "Correct", [Target Achieved Correct], "Iterator", [Target Achieved Iterator])
+ORDER BY [IsGrandTotal], [Revenue] DESC
+
+EVALUATE
+ROW("Annual Revenue", [Revenue Correct], "Monthly Sum", SUMX(VALUES(DimDate[MonthNumber]), [Revenue Correct]), "Difference", [Revenue Correct] - SUMX(VALUES(DimDate[MonthNumber]), [Revenue Correct]))
+
+EVALUATE
+ROW("Transactions", [Total Transactions], "Unique Customers", [Customers Correct], "Regional Memberships", [Sum of Regional Customers], "Excess Memberships", [Customer Regional Overlap])

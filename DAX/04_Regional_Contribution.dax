@@ -1,0 +1,14 @@
+// Create each measure separately in Power BI Desktop, in listed order.
+Contribution Wrong = DIVIDE([Revenue Correct], [Revenue Correct])
+
+Revenue All Regions = CALCULATE([Revenue Correct], REMOVEFILTERS(DimRegion))
+
+Contribution Correct = DIVIDE([Revenue Correct], [Revenue All Regions])
+
+Contribution Selected Regions = DIVIDE([Revenue Correct], CALCULATE([Revenue Correct], ALLSELECTED(DimRegion)))
+
+Revenue All Regions Alternative = CALCULATE([Revenue Correct], ALL(DimRegion))
+
+Central Contribution Wrong = CALCULATE([Contribution Wrong], DimRegion[RegionName] = "Central")
+
+Central Contribution Correct = CALCULATE([Contribution Correct], DimRegion[RegionName] = "Central")

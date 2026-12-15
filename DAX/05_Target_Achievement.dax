@@ -1,0 +1,24 @@
+// Create each measure separately in Power BI Desktop, in listed order.
+Regional Revenue Target = 1160000
+
+Target Achieved Wrong = IF([Revenue Correct] >= [Regional Revenue Target], 1, 0)
+
+Target Achieved Correct = IF(ISINSCOPE(DimRegion[RegionName]), IF([Revenue Correct] >= [Regional Revenue Target], 1, 0), SUMX(VALUES(DimRegion[RegionName]), IF([Revenue Correct] >= [Regional Revenue Target], 1, 0)))
+
+Target Achieved Iterator = SUMX(VALUES(DimRegion[RegionName]), IF([Revenue Correct] >= [Regional Revenue Target], 1, 0))
+
+Total Regions = COUNTROWS(VALUES(DimRegion[RegionName]))
+
+Regions Below Target = [Total Regions] - [Target Achieved Correct]
+
+Regional Achievement Rate = DIVIDE([Target Achieved Correct], [Total Regions])
+
+Total Company Target = [Regional Revenue Target] * [Total Regions]
+
+Revenue Target Achievement = DIVIDE([Revenue Correct], [Total Company Target])
+
+Revenue Target Variance = [Revenue Correct] - [Total Company Target]
+
+Regions by Achievement Status = SWITCH(SELECTEDVALUE('Achievement Status'[Status]), "Achieved", [Target Achieved Correct], "Below Target", [Regions Below Target])
+
+Total Technical Cases = 5

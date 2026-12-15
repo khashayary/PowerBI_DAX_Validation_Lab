@@ -1,0 +1,12 @@
+// Create each measure separately in Power BI Desktop, in listed order.
+Customers Wrong = COUNTA(FactSales[CustomerID])
+
+Customers Correct = DISTINCTCOUNT(FactSales[CustomerID])
+
+Transactions per Customer = DIVIDE([Total Transactions], [Customers Correct])
+
+Sum of Regional Customers = SUMX(VALUES(DimRegion[RegionName]), [Customers Correct])
+
+Customer Regional Overlap = [Sum of Regional Customers] - [Customers Correct]
+
+Registered Customers = DISTINCTCOUNT(DimCustomer[CustomerID])

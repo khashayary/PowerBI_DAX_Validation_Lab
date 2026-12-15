@@ -1,0 +1,9 @@
+EVALUATE
+UNION(
+ ROW("Case", "01 Revenue", "Incorrect", FORMAT([Revenue Wrong], "#,##0.00"), "Correct", FORMAT([Revenue Correct], "#,##0.00")),
+ ROW("Case", "02 Profit Margin", "Incorrect", FORMAT([Profit Margin Wrong], "0.00%"), "Correct", FORMAT([Profit Margin Correct], "0.00%")),
+ ROW("Case", "03 Customers", "Incorrect", FORMAT([Customers Wrong], "0"), "Correct", FORMAT([Customers Correct], "0")),
+ ROW("Case", "04 Central Contribution", "Incorrect", FORMAT([Central Contribution Wrong], "0.00%"), "Correct", FORMAT([Central Contribution Correct], "0.00%")),
+ ROW("Case", "05 Regions Achieved", "Incorrect", FORMAT([Target Achieved Wrong], "0"), "Correct", FORMAT([Target Achieved Correct], "0"))
+)
+ORDER BY [Case]

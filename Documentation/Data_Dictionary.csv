@@ -1,0 +1,25 @@
+Table,Field,Power BI type,Role
+FactSales,TransactionID,Text,Unique transaction key
+FactSales,OrderDate,Date,Foreign key
+FactSales,ProductID,Text,Foreign key
+FactSales,CustomerID,Text,Foreign key
+FactSales,RegionID,Text,Foreign key
+FactSales,Quantity,Whole number,Attribute / input
+FactSales,UnitPrice,Whole number,Attribute / input
+FactSales,UnitCost,Decimal,Attribute / input
+FactSales,DiscountPct,Decimal,Attribute / input
+DimProduct,ProductID,Text,Primary key
+DimProduct,ProductName,Text,Attribute / input
+DimProduct,Category,Text,Attribute / input
+DimProduct,ListPrice,Whole number,Attribute / input
+DimProduct,StandardCost,Decimal,Attribute / input
+DimCustomer,CustomerID,Text,Primary key
+DimCustomer,CustomerName,Text,Attribute / input
+DimCustomer,Segment,Text,Attribute / input
+DimRegion,RegionID,Text,Primary key
+DimRegion,RegionName,Text,Attribute / input
+DimDate,Date,Date,Primary key
+DimDate,Year,Whole number,Attribute / input
+DimDate,MonthNumber,Whole number,Attribute / input
+DimDate,Month,Text,Attribute / input
+DimDate,Quarter,Text,Attribute / input

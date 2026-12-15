@@ -1,0 +1,3 @@
+EVALUATE
+SUMMARIZECOLUMNS(DimRegion[RegionName], "Revenue", [Revenue Correct], "Contribution", [Contribution Correct], "Customers", [Customers Correct], "Achieved", [Target Achieved Correct])
+ORDER BY [Revenue] DESC

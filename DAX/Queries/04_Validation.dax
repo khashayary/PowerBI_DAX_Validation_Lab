@@ -1,0 +1,2 @@
+EVALUATE
+ROW("Annual Revenue", [Revenue Correct], "Monthly Sum", SUMX(VALUES(DimDate[MonthNumber]), [Revenue Correct]), "Difference", [Revenue Correct] - SUMX(VALUES(DimDate[MonthNumber]), [Revenue Correct]))

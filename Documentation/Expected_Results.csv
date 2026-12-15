@@ -1,0 +1,31 @@
+Filter context,Measure,Expected,Unit,Power BI actual,Status
+All data,Revenue Wrong,30840263975,MYR,,Pending
+All data,Total Revenue,5682640.5,MYR,,Pending
+All data,Total Cost,3532706.16,MYR,,Pending
+All data,Total Profit,2149934.34,MYR,,Pending
+All data,Profit Margin Wrong,0.37024158991346856,Ratio,,Pending
+All data,Profit Margin Correct,0.37833368836195075,Ratio,,Pending
+All data,Customers Wrong,5000,Count,,Pending
+All data,Unique Customers,500,Count,,Pending
+All data,Target Achieved Wrong,1,Count,,Pending
+All data,Target Achieved Correct,3,Count,,Pending
+Central,Total Revenue,2462017.75,MYR,,Pending
+Central,Contribution Wrong,1,Ratio,,Pending
+Central,Regional Contribution,0.43325242024372296,Ratio,,Pending
+Central,Target Achieved Correct,1,Count,,Pending
+Northern,Total Revenue,1388203,MYR,,Pending
+Northern,Contribution Wrong,1,Ratio,,Pending
+Northern,Regional Contribution,0.24428837263240566,Ratio,,Pending
+Northern,Target Achieved Correct,1,Count,,Pending
+Southern,Total Revenue,1162962.25,MYR,,Pending
+Southern,Contribution Wrong,1,Ratio,,Pending
+Southern,Regional Contribution,0.2046517371633838,Ratio,,Pending
+Southern,Target Achieved Correct,1,Count,,Pending
+East Coast,Total Revenue,458277.25,MYR,,Pending
+East Coast,Contribution Wrong,1,Ratio,,Pending
+East Coast,Regional Contribution,0.08064512439243693,Ratio,,Pending
+East Coast,Target Achieved Correct,0,Count,,Pending
+East Malaysia,Total Revenue,211180.25,MYR,,Pending
+East Malaysia,Contribution Wrong,1,Ratio,,Pending
+East Malaysia,Regional Contribution,0.03716234556805063,Ratio,,Pending
+East Malaysia,Target Achieved Correct,0,Count,,Pending
